@@ -50,8 +50,11 @@ function rowHtml(r, i, cat, th){
 function panelHtml(cat, width){
   const th = THEME[cat.key];
   const rows = cat.rows.map((r,i) => rowHtml(r,i,cat,th)).join('');
-  const empty = '<div style="flex:1;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Poppins,sans-serif;font-size:24px;line-height:1.4;color:#C9B3E8;padding:0 40px;">'
-    + (CFG.fase === 'wait' ? 'El contador de puntos arranca a las <b style="color:#FFD98A">12:00 hs</b>.<br>¡Preparate para subir a la cima!' : 'Todavía sin puntos en este sorteo.<br>¡Sumá jugando con tu tarjeta!') + '</div>';
+  const msg = CFG.fase === 'wait' ? 'El contador de puntos arranca a las <b style="color:#FFD98A">12:00 hs</b><br>¡Preparate para subir a la cima!' : 'Todavía sin puntos en este sorteo<br>¡Sumá jugando con tu tarjeta!';
+  let ghost = '';
+  for (let i = 0; i < 10; i++) ghost += '<div style="display:grid;grid-template-columns:50px minmax(0,1fr) 90px 120px 150px;align-items:center;column-gap:12px;padding:0 16px;height:52px;border-radius:11px;background:rgba(140,90,200,0.07);border:1px solid rgba(180,140,230,0.10);"><div style="width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:19px;color:#6d5a8c;background:rgba(255,255,255,0.05);">'+(i+1)+'</div><div style="color:#4d3d6b;font-size:21px;">—</div><div></div><div></div><div style="text-align:right;font-family:Montserrat,sans-serif;font-weight:900;font-size:21px;color:#4d3d6b;">'+(i<2?money(cat.premios[i]):'')+'</div></div>';
+  const empty = '<div style="position:relative;display:flex;flex-direction:column;gap:6px;">'+ghost
+    + '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;"><div style="background:rgba(20,4,42,0.92);border:1px solid '+th.glow+';border-radius:16px;padding:22px 40px;text-align:center;font-family:Poppins,sans-serif;font-size:26px;line-height:1.45;color:#EFE6FA;">'+msg+'</div></div></div>';
   const prem = cat.premios.map((p,i) => '<span style="display:inline-block;margin:0 8px;"><span style="opacity:.75;">'+(i+1)+'°</span> <b>'+money(p)+'</b></span>').join('');
   return '<div style="width:'+width+'px;display:flex;flex-direction:column;border-radius:22px;border:2px solid '+th.glow+';background:linear-gradient(170deg,rgba(40,12,70,0.86),rgba(20,4,42,0.78));box-shadow:0 14px 40px rgba(0,0,0,.45);overflow:hidden;">'
     + '<div style="padding:18px 26px 14px;background:linear-gradient(90deg,'+th.soft+',rgba(255,255,255,0));border-bottom:1px solid '+th.glow+';display:flex;align-items:center;justify-content:space-between;">'
